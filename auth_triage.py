@@ -51,7 +51,11 @@ def triage(events, threshold=3, window_minutes=10):
     window = timedelta(minutes=window_minutes)
     recent = defaultdict(deque)
     alerts = []
+    previous = None
     for event in events:
+        if previous is not None and event.timestamp < previous:
+            raise ValueError("events must be in chronological order")
+        previous = event.timestamp
         key = (event.account, event.source)
         failures = recent[key]
         while failures and event.timestamp - failures[0].timestamp > window:
