@@ -34,3 +34,5 @@ flowchart LR
 ## Example investigation
 
 Read [the analyst walkthrough](docs/investigation.md) for the reasoning behind the two alerts, alternative explanations, and the next evidence to request. The rules are intentionally scoped to one account and source pair. Distributed activity across multiple addresses needs additional correlation. The CLI processes local exports in memory and makes zero network requests.
+
+The repository includes [the expected demo output](examples/expected.json).
