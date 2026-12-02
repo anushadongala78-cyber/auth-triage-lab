@@ -92,7 +92,7 @@ def main(argv=None):
         with args.input.open(encoding='utf-8-sig') as lines:
             events = parse_events(lines)
         alerts = triage(events, args.threshold, args.window_minutes)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, OverflowError) as error:
         print(f'auth-triage: {error}', file=sys.stderr)
         return 2
     print(json.dumps({'events': len(events), 'alerts': alerts}, indent=2))
