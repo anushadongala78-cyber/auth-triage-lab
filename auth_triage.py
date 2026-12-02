@@ -19,13 +19,22 @@ class Event:
     outcome: str
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError("duplicate event field")
+        fields[key] = value
+    return fields
+
+
 def parse_events(lines):
     by_id = {}
     for number, line in enumerate(lines, start=1):
         if not line.strip():
             continue
         try:
-            data = json.loads(line)
+            data = json.loads(line, object_pairs_hook=unique_fields)
             keys = ('event_id', 'timestamp', 'account', 'source', 'outcome')
             values = [data[key] for key in keys]
             if any(not isinstance(value, str) or not value.strip() for value in values):
