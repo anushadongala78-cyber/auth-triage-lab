@@ -11,7 +11,7 @@ python auth_triage.py examples/auth.jsonl
 python -m unittest discover -v
 ```
 
-The demo produces two alerts from five synthetic events.
+The demo produces two alerts from five synthetic events. Add the high-priority-only flag to view the successful sign-in that followed repeated failures.
 
 | Rule | Trigger | Supporting failures | Priority |
 | --- | --- | --- | --- |

@@ -87,6 +87,7 @@ def main(argv=None):
     parser.add_argument('input', type=Path, help='UTF-8 JSON Lines input file')
     parser.add_argument('--threshold', type=int, default=3)
     parser.add_argument('--window-minutes', type=int, default=10)
+    parser.add_argument('--high-priority-only', action='store_true')
     args = parser.parse_args(argv)
     try:
         with args.input.open(encoding='utf-8-sig') as lines:
@@ -95,6 +96,8 @@ def main(argv=None):
     except (OSError, ValueError) as error:
         print(f'auth-triage: {error}', file=sys.stderr)
         return 2
+    if args.high_priority_only:
+        alerts = [alert for alert in alerts if alert['priority'] == 'high']
     print(json.dumps({'events': len(events), 'alerts': alerts}, indent=2))
     return 0
 
