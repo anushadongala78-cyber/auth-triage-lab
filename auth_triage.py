@@ -26,6 +26,8 @@ def parse_events(lines):
             continue
         try:
             data = json.loads(line)
+            if not isinstance(data, dict):
+                raise ValueError("expected a JSON object")
             keys = ('event_id', 'timestamp', 'account', 'source', 'outcome')
             values = [data[key] for key in keys]
             if any(not isinstance(value, str) or not value.strip() for value in values):
